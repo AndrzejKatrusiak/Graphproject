@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Graphproject Vector Editor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">G</span>
+        <div>
+          <strong>Graphproject</strong>
+          <span>SVG vector editor</span>
+        </div>
+      </div>
+      <div class="file-actions">
+        <button id="newProjectBtn" type="button">New</button>
+        <label class="file-button">
+          Open
+          <input id="openFileInput" type="file" accept=".svg,.json,image/svg+xml,application/json" />
+        </label>
+        <button id="saveSvgBtn" type="button">Save SVG</button>
+        <button id="saveProjectBtn" type="button">Save project</button>
+      </div>
+      <div id="statusLine" class="status-line">Ready</div>
+    </header>
+
+    <main class="workspace">
+      <aside class="options-panel">
+        <section>
+          <h2>Opcje / status</h2>
+          <div class="tool-grid" aria-label="Tools">
+            <button class="tool-button active" type="button" data-tool="select" title="Select and move">Pointer</button>
+            <button class="tool-button" type="button" data-tool="rect" title="Rectangle">Rect</button>
+            <button class="tool-button" type="button" data-tool="ellipse" title="Ellipse">Ellipse</button>
+            <button class="tool-button" type="button" data-tool="line" title="Line">Line</button>
+            <button class="tool-button" type="button" data-tool="arrow" title="Arrow">Arrow</button>
+            <button class="tool-button" type="button" data-tool="text" title="Text">Text</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Object</h2>
+          <div class="field-row">
+            <label for="fillInput">Fill</label>
+            <input id="fillInput" type="color" value="#d8e8ff" />
+          </div>
+          <div class="field-row">
+            <label for="strokeInput">Stroke</label>
+            <input id="strokeInput" type="color" value="#24405f" />
+          </div>
+          <div class="field-row">
+            <label for="strokeWidthInput">Stroke width</label>
+            <input id="strokeWidthInput" type="number" min="1" max="20" value="2" />
+          </div>
+          <div class="field-row">
+            <label for="gridSizeInput">Grid</label>
+            <input id="gridSizeInput" type="number" min="5" max="80" value="20" />
+          </div>
+          <label class="check-row">
+            <input id="snapToggle" type="checkbox" checked />
+            Snap to grid
+          </label>
+          <button id="deleteBtn" type="button">Delete selected</button>
+        </section>
+
+        <section>
+          <h2>Libraries</h2>
+          <div class="library-list">
+            <button type="button" data-library="commutative">Commutative diagram</button>
+            <button type="button" data-library="bar">Bar chart</button>
+            <button type="button" data-library="pie">Pie chart</button>
+            <button type="button" data-library="crystal">Crystal cell</button>
+            <button type="button" data-library="voids">Void space sketch</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="canvas-shell">
+        <div class="canvas-toolbar">
+          <span id="zoomLabel">100%</span>
+          <button id="zoomOutBtn" type="button">-</button>
+          <button id="zoomInBtn" type="button">+</button>
+          <button id="fitBtn" type="button">Fit</button>
+          <span id="selectionLabel">No selection</span>
+        </div>
+        <div id="canvasViewport" class="canvas-viewport">
+          <svg id="editorSvg" xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+            <defs>
+              <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d8dee9" stroke-width="1" />
+              </pattern>
+              <marker id="arrowMarker" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+                <path d="M 2 2 L 10 6 L 2 10 z" fill="#24405f" />
+              </marker>
+            </defs>
+            <rect id="gridRect" width="1600" height="1000" fill="url(#gridPattern)" />
+            <g id="drawingLayer"></g>
+          </svg>
+        </div>
+      </section>
+
+      <aside class="palette-panel">
+        <section>
+          <h2>Palety narzedzi</h2>
+          <div class="swatches" aria-label="Color swatches">
+            <button type="button" data-fill="#d8e8ff" style="--swatch:#d8e8ff"></button>
+            <button type="button" data-fill="#ffe1c2" style="--swatch:#ffe1c2"></button>
+            <button type="button" data-fill="#d5f2d6" style="--swatch:#d5f2d6"></button>
+            <button type="button" data-fill="#f4d2e7" style="--swatch:#f4d2e7"></button>
+            <button type="button" data-fill="#f6f7fb" style="--swatch:#f6f7fb"></button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Programmable interface</h2>
+          <p class="hint">Function body receives: api. Use api.rect, api.ellipse, api.line, api.arrow, api.text.</p>
+          <textarea id="scriptInput" spellcheck="false">api.rect(180, 120, 180, 90, { fill: "#d5f2d6" });
+api.text(205, 172, "Generated shape");
+api.arrow(360, 165, 500, 165);</textarea>
+          <button id="runScriptBtn" type="button">Run script</button>
+        </section>
+      </aside>
+    </main>
+
+    <menu id="contextMenu" class="context-menu">
+      <button type="button" data-action="duplicate">Duplicate</button>
+      <button type="button" data-action="front">Bring to front</button>
+      <button type="button" data-action="back">Send to back</button>
+      <button type="button" data-action="delete">Delete</button>
+    </menu>
+
+    <script src="app.js"></script>
+  </body>
+</html>
