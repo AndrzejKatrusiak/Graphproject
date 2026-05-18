@@ -1,20 +1,23 @@
-# Graphproject
+# TrygoLab / Graphproject
 
-Przegladarkowy edytor grafiki wektorowej SVG dla diagramow, wykresow i prostych schematow struktur.
+Statyczna strona dla GitHub Pages wizualizujaca animowane funkcje trygonometryczne oraz zachowany prototyp edytora SVG.
 
 ## Uruchomienie
 
-Otworz `index.html` w przegladarce desktopowej albo uruchom lokalny serwer HTTP w katalogu projektu.
+Otworz `index.html` w przegladarce desktopowej albo wlacz GitHub Pages z galezi `main` i katalogu root.
 
-## Funkcje prototypu
+## Funkcje strony TrygoLab
 
-- tworzenie prostokatow, elips, linii, strzalek i tekstu,
-- zaznaczanie oraz przesuwanie obiektow mysza,
-- siatka, przyciaganie do siatki i zoom rolka z Ctrl/Cmd,
-- menu prawego przycisku: duplikowanie, kolejnosc, usuwanie,
-- import SVG/JSON oraz eksport SVG/JSON,
-- biblioteki startowe: diagram przemienny, wykres slupkowy, diagram kolowy, komorka krystaliczna, przestrzen luk,
-- panel skryptowy z API `api` do generowania figur.
+- animowany wykres `sin`, `cos`, `tg`, `ctg`,
+- edytor parametrow `A`, `B`, `C`, `D` dla funkcji `A * trig(Bx + C) + D`,
+- opcjonalna pochodna, styczna i pole calki oznaczonej,
+- obliczenia wartosci punktu, pochodnej, okresu, przyblizonej calki i zakresu,
+- responsywny uklad dla desktopu, tabletu i telefonu,
+- brak zaleznosci oraz brak procesu build, zgodnie z GitHub Pages.
+
+## Zachowany prototyp edytora SVG
+
+Poprzedni edytor grafiki wektorowej jest dostepny jako `vector-editor.html`.
 
 ## Dokumentacja
 

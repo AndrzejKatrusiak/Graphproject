@@ -3,134 +3,129 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Graphproject Vector Editor</title>
+    <title>TrygoLab - animowane funkcje trygonometryczne</title>
+    <meta
+      name="description"
+      content="Responsywna wizualizacja funkcji trygonometrycznych z edytorem parametrów, pochodną, całką i animacją."
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="topbar">
+    <header class="app-header">
       <div class="brand">
-        <span class="brand-mark">G</span>
+        <span class="brand-symbol">sin</span>
         <div>
-          <strong>Graphproject</strong>
-          <span>SVG vector editor</span>
+          <h1>TrygoLab</h1>
+          <p>Animowana analiza funkcji trygonometrycznych</p>
         </div>
       </div>
-      <div class="file-actions">
-        <button id="newProjectBtn" type="button">New</button>
-        <label class="file-button">
-          Open
-          <input id="openFileInput" type="file" accept=".svg,.json,image/svg+xml,application/json" />
-        </label>
-        <button id="saveSvgBtn" type="button">Save SVG</button>
-        <button id="saveProjectBtn" type="button">Save project</button>
-      </div>
-      <div id="statusLine" class="status-line">Ready</div>
+      <nav class="header-actions" aria-label="Nawigacja">
+        <a href="#editor">Edytor</a>
+        <a href="#analysis">Analiza</a>
+        <a href="vector-editor.html">Edytor SVG</a>
+      </nav>
     </header>
 
-    <main class="workspace">
-      <aside class="options-panel">
-        <section>
-          <h2>Opcje / status</h2>
-          <div class="tool-grid" aria-label="Tools">
-            <button class="tool-button active" type="button" data-tool="select" title="Select and move">Pointer</button>
-            <button class="tool-button" type="button" data-tool="rect" title="Rectangle">Rect</button>
-            <button class="tool-button" type="button" data-tool="ellipse" title="Ellipse">Ellipse</button>
-            <button class="tool-button" type="button" data-tool="line" title="Line">Line</button>
-            <button class="tool-button" type="button" data-tool="arrow" title="Arrow">Arrow</button>
-            <button class="tool-button" type="button" data-tool="text" title="Text">Text</button>
-          </div>
-        </section>
-
-        <section>
-          <h2>Object</h2>
-          <div class="field-row">
-            <label for="fillInput">Fill</label>
-            <input id="fillInput" type="color" value="#d8e8ff" />
-          </div>
-          <div class="field-row">
-            <label for="strokeInput">Stroke</label>
-            <input id="strokeInput" type="color" value="#24405f" />
-          </div>
-          <div class="field-row">
-            <label for="strokeWidthInput">Stroke width</label>
-            <input id="strokeWidthInput" type="number" min="1" max="20" value="2" />
-          </div>
-          <div class="field-row">
-            <label for="gridSizeInput">Grid</label>
-            <input id="gridSizeInput" type="number" min="5" max="80" value="20" />
-          </div>
-          <label class="check-row">
-            <input id="snapToggle" type="checkbox" checked />
-            Snap to grid
-          </label>
-          <button id="deleteBtn" type="button">Delete selected</button>
-        </section>
-
-        <section>
-          <h2>Libraries</h2>
-          <div class="library-list">
-            <button type="button" data-library="commutative">Commutative diagram</button>
-            <button type="button" data-library="bar">Bar chart</button>
-            <button type="button" data-library="pie">Pie chart</button>
-            <button type="button" data-library="crystal">Crystal cell</button>
-            <button type="button" data-library="voids">Void space sketch</button>
-          </div>
-        </section>
-      </aside>
-
-      <section class="canvas-shell">
-        <div class="canvas-toolbar">
-          <span id="zoomLabel">100%</span>
-          <button id="zoomOutBtn" type="button">-</button>
-          <button id="zoomInBtn" type="button">+</button>
-          <button id="fitBtn" type="button">Fit</button>
-          <span id="selectionLabel">No selection</span>
+    <main class="app-layout">
+      <section id="editor" class="controls-panel" aria-label="Edytor parametrów">
+        <div class="panel-heading">
+          <h2>Parametry funkcji</h2>
+          <span id="functionLabel">f(x) = sin(x)</span>
         </div>
-        <div id="canvasViewport" class="canvas-viewport">
-          <svg id="editorSvg" xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
-            <defs>
-              <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#d8dee9" stroke-width="1" />
-              </pattern>
-              <marker id="arrowMarker" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
-                <path d="M 2 2 L 10 6 L 2 10 z" fill="#24405f" />
-              </marker>
-            </defs>
-            <rect id="gridRect" width="1600" height="1000" fill="url(#gridPattern)" />
-            <g id="drawingLayer"></g>
-          </svg>
+
+        <label class="control">
+          <span>Funkcja bazowa</span>
+          <select id="functionType">
+            <option value="sin">sin(x)</option>
+            <option value="cos">cos(x)</option>
+            <option value="tan">tg(x)</option>
+            <option value="cot">ctg(x)</option>
+          </select>
+        </label>
+
+        <div class="range-grid">
+          <label class="control">
+            <span>Amplituda A</span>
+            <input id="amplitude" type="range" min="-3" max="3" step="0.1" value="1" />
+            <output id="amplitudeValue">1.0</output>
+          </label>
+          <label class="control">
+            <span>Częstość B</span>
+            <input id="frequency" type="range" min="0.25" max="4" step="0.05" value="1" />
+            <output id="frequencyValue">1.00</output>
+          </label>
+          <label class="control">
+            <span>Faza C</span>
+            <input id="phase" type="range" min="-6.283" max="6.283" step="0.01" value="0" />
+            <output id="phaseValue">0.00</output>
+          </label>
+          <label class="control">
+            <span>Przesunięcie D</span>
+            <input id="verticalShift" type="range" min="-3" max="3" step="0.1" value="0" />
+            <output id="verticalShiftValue">0.0</output>
+          </label>
+        </div>
+
+        <div class="toggle-grid" aria-label="Warstwy wykresu">
+          <label><input id="showDerivative" type="checkbox" /> Pochodna</label>
+          <label><input id="showIntegral" type="checkbox" checked /> Pole całki</label>
+          <label><input id="showTangent" type="checkbox" /> Styczna</label>
+          <label><input id="animateToggle" type="checkbox" checked /> Animacja</label>
+        </div>
+
+        <div class="interval-editor">
+          <label class="control">
+            <span>Od x</span>
+            <input id="xMin" type="number" step="0.1" value="-6.28" />
+          </label>
+          <label class="control">
+            <span>Do x</span>
+            <input id="xMax" type="number" step="0.1" value="6.28" />
+          </label>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" data-preset="sin">sin</button>
+          <button type="button" data-preset="cos">cos</button>
+          <button type="button" data-preset="wave">fala</button>
+          <button type="button" data-preset="tan">tg</button>
         </div>
       </section>
 
-      <aside class="palette-panel">
-        <section>
-          <h2>Palety narzedzi</h2>
-          <div class="swatches" aria-label="Color swatches">
-            <button type="button" data-fill="#d8e8ff" style="--swatch:#d8e8ff"></button>
-            <button type="button" data-fill="#ffe1c2" style="--swatch:#ffe1c2"></button>
-            <button type="button" data-fill="#d5f2d6" style="--swatch:#d5f2d6"></button>
-            <button type="button" data-fill="#f4d2e7" style="--swatch:#f4d2e7"></button>
-            <button type="button" data-fill="#f6f7fb" style="--swatch:#f6f7fb"></button>
+      <section class="graph-panel" aria-label="Wykres funkcji">
+        <div class="graph-toolbar">
+          <div>
+            <strong id="livePoint">x = 0.00, f(x) = 0.00</strong>
+            <span id="derivativePoint">f'(x) = 1.00</span>
           </div>
-        </section>
+          <button id="resetView" type="button">Reset widoku</button>
+        </div>
+        <canvas id="graphCanvas" width="1200" height="720" aria-label="Animowany wykres funkcji"></canvas>
+      </section>
 
-        <section>
-          <h2>Programmable interface</h2>
-          <p class="hint">Function body receives: api. Use api.rect, api.ellipse, api.line, api.arrow, api.text.</p>
-          <textarea id="scriptInput" spellcheck="false">api.rect(180, 120, 180, 90, { fill: "#d5f2d6" });
-api.text(205, 172, "Generated shape");
-api.arrow(360, 165, 500, 165);</textarea>
-          <button id="runScriptBtn" type="button">Run script</button>
-        </section>
-      </aside>
+      <section id="analysis" class="analysis-panel" aria-label="Analiza funkcji">
+        <article>
+          <h2>Model</h2>
+          <p id="formulaText">f(x) = A · sin(Bx + C) + D</p>
+        </article>
+        <article>
+          <h2>Pochodna</h2>
+          <p id="derivativeText">f'(x) = A · B · cos(Bx + C)</p>
+        </article>
+        <article>
+          <h2>Całka oznaczona</h2>
+          <p id="integralText">Pole na zaznaczonym przedziale jest liczone numerycznie metodą trapezów.</p>
+        </article>
+        <article class="metrics">
+          <h2>Wartości</h2>
+          <dl>
+            <div><dt>Okres</dt><dd id="periodMetric">2π</dd></div>
+            <div><dt>Przybliżona całka</dt><dd id="areaMetric">0.000</dd></div>
+            <div><dt>Zakres y</dt><dd id="rangeMetric">[-1, 1]</dd></div>
+          </dl>
+        </article>
+      </section>
     </main>
-
-    <menu id="contextMenu" class="context-menu">
-      <button type="button" data-action="duplicate">Duplicate</button>
-      <button type="button" data-action="front">Bring to front</button>
-      <button type="button" data-action="back">Send to back</button>
-      <button type="button" data-action="delete">Delete</button>
-    </menu>
 
     <script src="app.js"></script>
   </body>

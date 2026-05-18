@@ -1,5 +1,13 @@
 # Plan projektu
 
+## Etap 0: Strona GitHub Pages TrygoLab
+
+- [x] Statyczna strona startowa `index.html` zgodna z GitHub Pages.
+- [x] Responsywny wykres funkcji trygonometrycznych.
+- [x] Edytor parametrow funkcji `A * trig(Bx + C) + D`.
+- [x] Warstwy: pochodna, styczna, calka jako pole pod wykresem.
+- [x] Animacja punktu po wykresie i odczyt wartosci.
+
 ## Etap 1: Prototyp lokalny
 
 - [x] Statyczna aplikacja webowa uruchamiana w przegladarce.
